@@ -16,9 +16,10 @@ In US deposit operations, missing a regulatory deadline—such as **Regulation E
 > *"You are a banking support helper. Read the dispute note, tell me the ACH return code or Regulation E timeline, and write a short reply to the customer."*
 
 **Why V1 Fell Short:**
-* Hallucinated assumptions when critical account details (account age, consumer vs. business) were missing.
-* Misapplied consumer Reg E rules to commercial/LLC ACH disputes.
+* Hallucinated an incorrect Nacha return code on a business LLC account—outputting consumer **Code R10** and a **60-day** timeline instead of commercial **Code R29** and its strict **2-banking-day** return deadline.
+* Left unfinished placeholders (e.g., `[Number] business days`) in the draft customer reply.
 * Lacked any privacy block when sensitive customer identifiers (SSNs/account numbers) were pasted.
+
 
 ### Prompt V2 (Improved — Production Guardrails)
 ```text
